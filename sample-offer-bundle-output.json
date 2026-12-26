@@ -1,0 +1,162 @@
+{
+  "module": "Offer & Bundle Agent v1.0.0",
+  "generatedAt": "2026-12-26T16:50:00.000Z",
+  "sponsor": "CREIGNIFICENT LLC",
+  "draftStatus": "DRAFT / OFFER PLANNER — human approval required; never auto-publishes",
+  "campaignLabel": "Phase 2 Launch Offers — Q1",
+  "upstreamGate": {
+    "source": "Sample Day 10 Scheduler + Day 4 Pricing",
+    "gateStatus": "HOLD_SCALING",
+    "scalingAllowed": false,
+    "healthScore": 56,
+    "refundRatePct": 31.9,
+    "pendingApprovals": 2,
+    "launchReadiness": "HOLD_SCALING — DRAFTING ONLY (DO NOT LAUNCH PROMOTIONS)"
+  },
+  "guardrailSummary": {
+    "minBundleMarginPct": 35,
+    "maxBundleDiscountPct": 35,
+    "maxPromoDiscountPct": 25,
+    "stackingAllowed": false,
+    "passingBundles": 2,
+    "blockedBundles": 0,
+    "passingRules": 3,
+    "blockedRules": 0
+  },
+  "bundles": [
+    {
+      "id": "bundle-creator-growth-pack",
+      "name": "AI Business Starter Bundle",
+      "skus": [
+        "prompts-pack-for-ai-tools-for-small-business",
+        "daily-automation-report"
+      ],
+      "productNames": [
+        "Prompts Pack for AI Tools for Small Business",
+        "Daily Automation Report"
+      ],
+      "retailTotal": 35.74,
+      "discountPct": 18,
+      "bundlePrice": 28.99,
+      "savingsAmount": 6.75,
+      "savingsPct": 18.89,
+      "combinedCost": 6,
+      "totalFees": 4.04,
+      "netProfit": 18.95,
+      "marginPct": 65.37,
+      "combinedFloor": 11.56,
+      "verdict": "PASS",
+      "notes": "Meets margin and discount floor guardrails."
+    },
+    {
+      "id": "bundle-complete-ai-suite",
+      "name": "Complete AI Commerce Suite",
+      "skus": [
+        "prompts-pack-for-ai-tools-for-small-business",
+        "daily-automation-report",
+        "ai-tools-for-small-business-templates-templates"
+      ],
+      "productNames": [
+        "Prompts Pack for AI Tools for Small Business",
+        "Daily Automation Report",
+        "AI Tools for Small Business Templates Templates"
+      ],
+      "retailTotal": 72.74,
+      "discountPct": 24,
+      "bundlePrice": 54.99,
+      "savingsAmount": 17.75,
+      "savingsPct": 24.4,
+      "combinedCost": 9,
+      "totalFees": 7.39,
+      "netProfit": 38.6,
+      "marginPct": 70.19,
+      "combinedFloor": 17.34,
+      "verdict": "PASS",
+      "notes": "High-margin flagship bundle; respects all Day 4 floors."
+    }
+  ],
+  "upsellLadder": [
+    {
+      "step": "Order Bump (Checkout)",
+      "sku": "daily-automation-report",
+      "productName": "Daily Automation Report",
+      "retailPrice": 13.75,
+      "offerPrice": 9.99,
+      "discountPct": 27.35,
+      "discountFloor": 5.78,
+      "netProfit": 5.4,
+      "marginPct": 54.05,
+      "verdict": "PASS"
+    },
+    {
+      "step": "Post-Purchase Upsell (OTO 1)",
+      "sku": "ai-tools-for-small-business-templates-templates",
+      "productName": "AI Tools for Small Business Templates Templates",
+      "retailPrice": 37,
+      "offerPrice": 27.99,
+      "discountPct": 24.35,
+      "discountFloor": 5.78,
+      "netProfit": 21.08,
+      "marginPct": 75.31,
+      "verdict": "PASS"
+    },
+    {
+      "step": "Downsell (If OTO 1 Declined)",
+      "sku": "prompts-pack-for-ai-tools-for-small-business",
+      "productName": "Prompts Pack for AI Tools for Small Business",
+      "retailPrice": 21.99,
+      "offerPrice": 16.99,
+      "discountPct": 22.74,
+      "discountFloor": 5.78,
+      "netProfit": 11.5,
+      "marginPct": 67.69,
+      "verdict": "PASS"
+    }
+  ],
+  "discountRules": [
+    {
+      "code": "WELCOME10",
+      "type": "percent",
+      "valuePct": 10,
+      "minCartValue": 15,
+      "stackable": false,
+      "appliesTo": "All eligible single SKUs",
+      "verdict": "PASS",
+      "reason": "Within 25% promo cap and above all product discount floors."
+    },
+    {
+      "code": "BUNDLE15",
+      "type": "percent",
+      "valuePct": 15,
+      "minCartValue": 35,
+      "stackable": false,
+      "appliesTo": "2+ item cart (non-stackable with bundle pricing)",
+      "verdict": "PASS",
+      "reason": "Within 25% promo cap; non-stackable enforced."
+    },
+    {
+      "code": "VIP20",
+      "type": "percent",
+      "valuePct": 20,
+      "minCartValue": 50,
+      "stackable": false,
+      "appliesTo": "Repeat customers — requires human approval before activation",
+      "verdict": "PASS",
+      "reason": "Within 25% promo cap; margin stays >= 35%."
+    }
+  ],
+  "forAdCampaign": {
+    "gateStatus": "HOLD_SCALING",
+    "scalingAllowed": false,
+    "heroBundleName": "Complete AI Commerce Suite",
+    "heroBundlePrice": 54.99,
+    "heroSavingsPct": 24.4,
+    "approvedOfferCount": 2,
+    "approvedPromoCodes": [
+      "WELCOME10",
+      "BUNDLE15",
+      "VIP20"
+    ],
+    "recommendedFocus": "Resolve Day 10 HOLD_SCALING alerts before activating paid ads in Day 12; draft ad copy in dry-run mode only."
+  }
+}

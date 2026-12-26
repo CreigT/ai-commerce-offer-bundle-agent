@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offer &amp; Bundle Agent — Day 11 | Autonomous AI Commerce</title>
+  <meta name="description" content="Day 11 (Phase 2 — Revenue): Build high-margin product bundles, upsell ladders, and guardrail-checked discount rules from Day 10 Scheduler + Day 4 Pricing outputs. Static, zero-secret, HTML-first. Sponsored by CREIGNIFICENT LLC.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Offer &amp; Bundle Agent — Day 11 | Autonomous AI Commerce">
+  <meta property="og:description" content="High-margin bundles, upsell ladders, and discount-floor guardrails for CREIGNIFICENT AI OS. Runs 100% in your browser. Sponsored by CREIGNIFICENT LLC.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/CreigT/ai-commerce-offer-bundle-agent/main/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Offer &amp; Bundle Agent — Day 11 | Autonomous AI Commerce">
+  <meta name="twitter:description" content="Build guardrail-checked bundles, upsell ladders, and promo rules offline. Sponsored by CREIGNIFICENT LLC.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/CreigT/ai-commerce-offer-bundle-agent/main/og-card.png">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-alt: #162136;
+      --accent: #22d3ee;
+      --primary: #6366f1;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+      --radius: 12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: var(--primary);
+      color: #fff;
+    }
+    .badge-accent {
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+    }
+    .badge-draft {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--warn);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      min-width: 0;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: var(--accent);
+    }
+    .card h3 {
+      margin: 14px 0 8px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .gate-banner {
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      border: 2px solid var(--border);
+      background: var(--card-alt);
+    }
+    .gate-hold { border-color: var(--bad); background: rgba(248, 113, 113, 0.1); }
+    .gate-review { border-color: var(--warn); background: rgba(251, 191, 36, 0.1); }
+    .gate-proceed { border-color: var(--ok); background: rgba(52, 211, 153, 0.1); }
+    .gate-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      word-break: break-word;
+    }
+    .gate-meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      min-width: 0;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.92; }
+    button.secondary {
+      background: var(--card-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.accent {
+      background: var(--accent);
+      color: #0f172a;
+    }
+    button.danger {
+      background: rgba(248, 113, 113, 0.16);
+      color: var(--bad);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--accent);
+      min-height: 20px;
+      word-break: break-word;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 560px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      word-break: break-word;
+    }
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .pill-pass { background: rgba(52, 211, 153, 0.16); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.4); }
+    .pill-warn { background: rgba(251, 191, 36, 0.16); color: var(--warn); border: 1px solid rgba(251, 191, 36, 0.4); }
+    .pill-blocked { background: rgba(248, 113, 113, 0.16); color: var(--bad); border: 1px solid rgba(248, 113, 113, 0.4); }
+    .sku-picker {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .sku-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .sku-opt input { margin-top: 3px; width: auto; }
+    .sku-opt-name { font-weight: 700; font-size: 13px; color: var(--text); word-break: break-word; }
+    .sku-opt-meta { font-size: 12px; color: var(--muted); }
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .check-inline input { width: auto; }
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      min-width: 0;
+    }
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .item-title {
+      font-weight: 700;
+      font-size: 15px;
+      word-break: break-word;
+    }
+    .item-meta {
+      font-size: 13px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+    .data-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .data-card-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+    }
+    .data-card-box strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .sponsor-strong { color: var(--text); font-weight: 700; }
+    .hidden { display: none; }
+    @media (max-width: 480px) {
+      .wrap { padding: 14px 12px 36px; }
+      .card { padding: 14px; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badges">
+        <span class="badge">DAY 11 · PHASE 2 — REVENUE</span>
+        <span class="badge badge-accent">CREIGNIFICENT AI OS</span>
+        <span class="badge badge-draft">DRAFT / OFFER PLANNER — HUMAN APPROVAL REQUIRED</span>
+      </div>
+      <h1>Offer &amp; Bundle Agent</h1>
+      <p class="subtitle">Design high-margin product bundles, upsell ladders, and guardrail-checked discount rules from Day 10 Scheduler + Day 4 Pricing outputs. 100% offline, zero secrets. <span class="sponsor-strong">Sponsored by CREIGNIFICENT LLC</span>.</p>
+    </header>
+
+    <section id="gateBanner" class="gate-banner gate-hold" aria-live="polite">
+      <div id="gateTitle" class="gate-title">HOLD_SCALING — DRAFTING ONLY (DO NOT LAUNCH PROMOTIONS)</div>
+      <p id="gateMeta" class="gate-meta">Loading upstream gate...</p>
+    </section>
+
+    <section class="kpi-grid" aria-label="Offer Guardrail Summary">
+      <div class="kpi"><div class="kpi-label">Active SKUs</div><div id="kpiSkus" class="kpi-val">0</div></div>
+      <div class="kpi"><div class="kpi-label">Passing Bundles</div><div id="kpiBundles" class="kpi-val">0</div></div>
+      <div class="kpi"><div class="kpi-label">Avg Bundle Margin</div><div id="kpiMargin" class="kpi-val">0%</div></div>
+      <div class="kpi"><div class="kpi-label">Blocked Offers</div><div id="kpiBlocked" class="kpi-val">0</div></div>
+      <div class="kpi"><div class="kpi-label">Promo Rules</div><div id="kpiRules" class="kpi-val">0</div></div>
+    </section>
+
+    <section class="card">
+      <h2>1. Upstream Inputs &amp; Phase 2 Gate</h2>
+      <div class="form-grid">
+        <div>
+          <label for="inCampaignLabel">Campaign / Offer Pack Label</label>
+          <input id="inCampaignLabel" type="text" maxlength="120" value="Phase 2 Launch Offers — Q1">
+        </div>
+        <div>
+          <label for="inGateOverride">Phase 2 Gate Status</label>
+          <select id="inGateOverride">
+            <option value="HOLD_SCALING">HOLD_SCALING (Drafting Only)</option>
+            <option value="REVIEW_REQUIRED">REVIEW_REQUIRED (Human Sign-Off)</option>
+            <option value="PROCEED">PROCEED (Guardrails Passed)</option>
+          </select>
+        </div>
+        <div>
+          <label for="inMinMargin">Min Bundle Margin (%)</label>
+          <input id="inMinMargin" type="number" min="5" max="90" step="1" value="35">
+        </div>
+        <div>
+          <label for="inMaxBundleDisc">Max Bundle Discount (%)</label>
+          <input id="inMaxBundleDisc" type="number" min="5" max="80" step="1" value="35">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="inSchedJson">Day 10 Scheduler JSON (scheduler-output.json or forPhase2)</label>
+          <textarea id="inSchedJson" placeholder="Paste Day 10 scheduler-output.json here..."></textarea>
+          <input id="fileSched" type="file" accept=".json,application/json" aria-label="Upload Day 10 Scheduler JSON" style="margin-top:6px;">
+        </div>
+        <div>
+          <label for="inPricingJson">Day 4 Pricing JSON (pricing-output.json)</label>
+          <textarea id="inPricingJson" placeholder="Paste Day 4 pricing-output.json array here..."></textarea>
+          <input id="filePricing" type="file" accept=".json,application/json" aria-label="Upload Day 4 Pricing JSON" style="margin-top:6px;">
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btnApplyUpstream" class="accent" type="button">Apply Upstream JSON &amp; Guardrails</button>
+        <button id="btnLoadSample" class="secondary" type="button">Load Day 10 + Day 4 Sample</button>
+        <button id="btnResetClean" class="secondary" type="button">Reset Clean (PROCEED)</button>
+      </div>
+      <div id="upstreamStatus" class="status-msg" role="status"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Product Catalog (from Day 4 Pricing)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product / SKU</th>
+              <th>Recommended</th>
+              <th>Unit Cost</th>
+              <th>Discount Floor</th>
+              <th>Max Disc</th>
+              <th>Margin</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="skuTableBody"></tbody>
+        </table>
+      </div>
+
+      <h3>Add Custom SKU (Manual Override)</h3>
+      <div class="form-grid">
+        <div>
+          <label for="newSkuName">Product Name</label>
+          <input id="newSkuName" type="text" maxlength="100" placeholder="e.g. AI SOP Playbook">
+        </div>
+        <div>
+          <label for="newSkuPrice">Retail Price ($)</label>
+          <input id="newSkuPrice" type="number" min="1" max="10000" step="0.01" value="29.99">
+        </div>
+        <div>
+          <label for="newSkuCost">Unit Cost ($)</label>
+          <input id="newSkuCost" type="number" min="0" max="5000" step="0.01" value="4.00">
+        </div>
+        <div>
+          <label for="newSkuFloor">Discount Floor ($)</label>
+          <input id="newSkuFloor" type="number" min="0" max="10000" step="0.01" value="9.00">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="btnAddSku" class="secondary" type="button">Add Custom SKU</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Bundle Builder &amp; Margin Guardrails</h2>
+      <div class="form-grid">
+        <div>
+          <label for="bundleName">Bundle Name</label>
+          <input id="bundleName" type="text" maxlength="100" placeholder="e.g. AI Operator Launch Pack">
+        </div>
+        <div>
+          <label for="bundleDiscountPct">Bundle Discount (%)</label>
+          <input id="bundleDiscountPct" type="number" min="0" max="90" step="1" value="20">
+        </div>
+        <div>
+          <label for="bundleCharm">Pricing Style</label>
+          <select id="bundleCharm">
+            <option value="charm">Charm Pricing (.99)</option>
+            <option value="exact">Exact Calculated Price</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Select 2 or more SKUs to bundle:</label>
+      <div id="skuPicker" class="sku-picker"></div>
+
+      <div class="btn-row">
+        <button id="btnAddBundle" class="accent" type="button">Add / Evaluate Bundle</button>
+        <button id="btnPresetStarter" class="secondary" type="button">Preset: Starter 2-Pack (18% off)</button>
+        <button id="btnPresetSuite" class="secondary" type="button">Preset: Complete Suite (24% off)</button>
+      </div>
+
+      <h3>Evaluated Bundles</h3>
+      <div id="bundleList" class="item-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. Upsell Ladder (Order Bump → OTO 1 → Downsell)</h2>
+      <div class="form-grid">
+        <div>
+          <label for="upBumpSku">Order Bump (Checkout)</label>
+          <select id="upBumpSku"></select>
+        </div>
+        <div>
+          <label for="upBumpDisc">Order Bump Discount (%)</label>
+          <input id="upBumpDisc" type="number" min="0" max="80" step="1" value="25">
+        </div>
+        <div>
+          <label for="upOtoSku">Post-Purchase Upsell (OTO 1)</label>
+          <select id="upOtoSku"></select>
+        </div>
+        <div>
+          <label for="upOtoDisc">OTO 1 Discount (%)</label>
+          <input id="upOtoDisc" type="number" min="0" max="80" step="1" value="24">
+        </div>
+        <div>
+          <label for="upDownSku">Downsell (If OTO 1 Declined)</label>
+          <select id="upDownSku"></select>
+        </div>
+        <div>
+          <label for="upDownDisc">Downsell Discount (%)</label>
+          <input id="upDownDisc" type="number" min="0" max="80" step="1" value="22">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="btnEvalLadder" class="secondary" type="button">Recalculate Upsell Ladder</button>
+      </div>
+      <div class="table-wrap" style="margin-top:12px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Ladder Step</th>
+              <th>Product</th>
+              <th>Retail</th>
+              <th>Offer Price</th>
+              <th>Floor</th>
+              <th>Net Profit</th>
+              <th>Margin</th>
+              <th>Guardrail</th>
+            </tr>
+          </thead>
+          <tbody id="ladderTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5. Guardrail-Checked Promo / Discount Rules</h2>
+      <div class="form-grid">
+        <div>
+          <label for="ruleCode">Promo Code</label>
+          <input id="ruleCode" type="text" maxlength="40" placeholder="e.g. LAUNCH15">
+        </div>
+        <div>
+          <label for="rulePct">Discount (%)</label>
+          <input id="rulePct" type="number" min="1" max="80" step="1" value="15">
+        </div>
+        <div>
+          <label for="ruleMinCart">Min Cart Value ($)</label>
+          <input id="ruleMinCart" type="number" min="0" max="5000" step="1" value="25">
+        </div>
+        <div>
+          <label for="ruleApplies">Applies To</label>
+          <input id="ruleApplies" type="text" maxlength="100" value="Eligible single SKUs">
+        </div>
+      </div>
+      <label class="check-inline">
+        <input id="ruleStackable" type="checkbox">
+        Allow stacking with bundle pricing (blocked by default guardrail)
+      </label>
+      <div class="btn-row">
+        <button id="btnAddRule" class="secondary" type="button">Add &amp; Validate Rule</button>
+      </div>
+      <div id="ruleList" class="item-list" style="margin-top:12px;"></div>
+    </section>
+
+    <section class="card">
+      <h2>6. Export for Day 12 (Ad Campaign Agent) &amp; Local Snapshots</h2>
+      <div class="btn-row">
+        <button id="btnExportJson" class="accent" type="button">Download offer-bundle-output.json</button>
+        <button id="btnExportCsv" class="secondary" type="button">Download offer-bundles.csv</button>
+        <button id="btnExportMd" class="secondary" type="button">Download offer-brief.md</button>
+        <button id="btnCopyJson" class="secondary" type="button">Copy JSON</button>
+        <button id="btnSaveSnap" class="secondary" type="button">Save Local Draft Snapshot</button>
+        <button id="btnClearSnaps" class="danger" type="button">Clear Saved Drafts</button>
+      </div>
+      <div id="exportStatus" class="status-msg" role="status"></div>
+      <h3>Saved Local Drafts (localStorage, max 20)</h3>
+      <div id="snapList" class="item-list"></div>
+    </section>
+
+    <section class="card" id="dataCardSection">
+      <h2>Data Card — Offer &amp; Bundle Agent (Day 11)</h2>
+      <div class="data-card-grid">
+        <div class="data-card-box">
+          <strong>Upstream Inputs</strong>
+          Day 10 <code>scheduler-output.json</code> (<code>forPhase2</code> gate) + Day 4 <code>pricing-output.json</code> (prices, costs, fees, discount floors). Max 500 KB per file/paste.
+        </div>
+        <div class="data-card-box">
+          <strong>Downstream Output</strong>
+          <code>offer-bundle-output.json</code> with <code>bundles[]</code>, <code>upsellLadder[]</code>, <code>discountRules[]</code>, and <code>forAdCampaign</code> handoff for Day 12 Ad Campaign Agent.
+        </div>
+        <div class="data-card-box">
+          <strong>Guardrails &amp; Safety</strong>
+          Integer-cent profit math, Day 4 floor enforcement, non-stackable promo policy, CSV formula neutralization, <code>connect-src 'none'</code>, zero <code>innerHTML</code>.
+        </div>
+        <div class="data-card-box">
+          <strong>Privacy &amp; Retention</strong>
+          100% browser-local. Zero PII required, zero network calls, zero telemetry. Draft snapshots stay in <code>localStorage</code> until cleared.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div><span class="sponsor-strong">Sponsored by CREIGNIFICENT LLC</span> · Autonomous AI Commerce (CREIGNIFICENT AI OS)</div>
+      <div>Day 11 of Roadmap · Next: Day 12 Ad Campaign Agent · MIT License</div>
+    </footer>
+  </div>
+
+  <script>
+    const CONFIG = {
+      moduleName: "Offer & Bundle Agent v1.0.0",
+      sponsor: "CREIGNIFICENT LLC",
+      draftStatus: "DRAFT / OFFER PLANNER — human approval required; never auto-publishes",
+      storageKey: "aic-offer-bundle-agent-v1",
+      maxJsonBytes: 500 * 1024,
+      maxSnapshots: 20,
+      maxSkus: 50,
+      maxBundles: 30,
+      maxRules: 30,
+      defaultFees: {
+        platformFeePct: 10,
+        paymentFeePct: 2.9,
+        fixedFeeCents: 30
+      },
+      guardrails: {
+        minBundleMarginPct: 35,
+        warnMarginBufferPct: 5,
+        maxBundleDiscountPct: 35,
+        maxPromoDiscountPct: 25,
+        allowStackingByDefault: false
+      },
+      sampleScheduler: {
+        module: "Scheduler / Daily Trigger v1.0.0",
+        periodLabel: "2026-12-24 Daily",
+        forPhase2: {
+          gateStatus: "HOLD_SCALING",
+          scalingAllowed: false,
+          healthScore: 56,
+          refundRatePct: 31.9,
+          netRevenue: 159.08,
+          pendingApprovals: 2,
+          recommendedFocus: "Resolve Day 9 critical alerts & pending approvals before launching Phase 2 promotions."
+        }
+      },
+      samplePricing: [
+        {
+          product: { name: "Prompts Pack for AI Tools for Small Business", sku: "prompts-pack-for-ai-tools-for-small-business" },
+          inputs: { unitCost: 3, platformFeePct: 10, paymentFeePct: 2.9, fixedFee: 0.3 },
+          pricing: { recommended: 21.99, discountFloor: 5.78, maxDiscountPct: 73.72, marginPct: 72.09 }
+        },
+        {
+          product: { name: "Daily Automation Report", sku: "daily-automation-report" },
+          inputs: { unitCost: 3, platformFeePct: 10, paymentFeePct: 2.9, fixedFee: 0.3 },
+          pricing: { recommended: 13.75, discountFloor: 5.78, maxDiscountPct: 57.96, marginPct: 63.1 }
+        },
+        {
+          product: { name: "AI Tools for Small Business Templates Templates", sku: "ai-tools-for-small-business-templates-templates" },
+          inputs: { unitCost: 3, platformFeePct: 10, paymentFeePct: 2.9, fixedFee: 0.3 },
+          pricing: { recommended: 37.0, discountFloor: 5.78, maxDiscountPct: 84.38, marginPct: 78.18 }
+        }
+      ]
+    };
+
+    (function () {
+      "use strict";
+
+      const state = {
+        campaignLabel: "Phase 2 Launch Offers — Q1",
+        sourceLabel: "Sample Day 10 Scheduler + Day 4 Pricing",
+        gate: {
+          gateStatus: "HOLD_SCALING",
+          scalingAllowed: false,
+          healthScore: 56,
+          refundRatePct: 31.9,
+          pendingApprovals: 2,
+          recommendedFocus: CONFIG.sampleScheduler.forPhase2.recommendedFocus
+        },
+        minBundleMarginPct: CONFIG.guardrails.minBundleMarginPct,
+        maxBundleDiscountPct: CONFIG.guardrails.maxBundleDiscountPct,
+        skus: [],
+        bundles: [],
+        rules: [],
+        ladder: []
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function clampNum(val, min, max, fallback) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return fallback;
+        return Math.min(max, Math.max(min, n));
+      }
+
+      function toCents(dollars) {
+        return Math.round(clampNum(dollars, 0, 1000000, 0) * 100);
+      }
+
+      function fromCents(cents) {
+        return Number((cents / 100).toFixed(2));
+      }
+
+      function fmtMoney(cents) {
+        const sign = cents < 0 ? "-" : "";
+        const abs = Math.abs(cents);
+        return sign + "$" + (abs / 100).toFixed(2);
+      }
+
+      function applyCharmCents(cents) {
+        if (cents < 199) return Math.max(99, cents);
+        const wholeDollars = Math.floor(cents / 100);
+        return Math.max(99, wholeDollars * 100 - 1);
+      }
+
+      function slugify(str) {
+        return String(str || "item")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 60) || "item";
+      }
+
+      function csvSafe(val) {
+        const s = String(val == null ? "" : val);
+        const needsNeutral = /^[=+\-@\t\r]/.test(s);
+        const safe = needsNeutral ? "'" + s : s;
+        return '"' + safe.replace(/"/g, '""') + '"';
+      }
+
+      function clearNode(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function makeEl(tag, text, className) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function makePill(verdict) {
+        const cls = verdict === "PASS" ? "pill pill-pass" : (verdict === "WARN" ? "pill pill-warn" : "pill pill-blocked");
+        return makeEl("span", verdict, cls);
+      }
+
+      function normalizePricingItem(raw, idx) {
+        const name = String(raw && raw.product && raw.product.name ? raw.product.name : (raw && raw.name ? raw.name : "Product " + (idx + 1))).slice(0, 100);
+        const sku = slugify(raw && raw.product && raw.product.sku ? raw.product.sku : (raw && raw.sku ? raw.sku : name));
+        const recDollars = clampNum(raw && raw.pricing ? raw.pricing.recommended : (raw && raw.price), 0.5, 100000, 19.99);
+        const costDollars = clampNum(raw && raw.inputs ? raw.inputs.unitCost : (raw && raw.unitCost), 0, 50000, 3);
+        const floorDollars = clampNum(raw && raw.pricing ? raw.pricing.discountFloor : (raw && raw.discountFloor), 0, 100000, Math.max(1, costDollars * 1.6));
+        const platformFeePct = clampNum(raw && raw.inputs ? raw.inputs.platformFeePct : CONFIG.defaultFees.platformFeePct, 0, 50, CONFIG.defaultFees.platformFeePct);
+        const paymentFeePct = clampNum(raw && raw.inputs ? raw.inputs.paymentFeePct : CONFIG.defaultFees.paymentFeePct, 0, 20, CONFIG.defaultFees.paymentFeePct);
+        const fixedFeeCents = toCents(raw && raw.inputs && raw.inputs.fixedFee !== undefined ? raw.inputs.fixedFee : CONFIG.defaultFees.fixedFeeCents / 100);
+        const recCents = toCents(recDollars);
+        const costCents = toCents(costDollars);
+        const floorCents = toCents(floorDollars);
+        const feeCents = Math.round(recCents * ((platformFeePct + paymentFeePct) / 100)) + fixedFeeCents;
+        const profitCents = recCents - costCents - feeCents;
+        const marginPct = recCents > 0 ? Number(((profitCents / recCents) * 100).toFixed(2)) : 0;
+        const maxDiscountPct = recCents > 0 ? Number((Math.max(0, (recCents - floorCents) / recCents) * 100).toFixed(2)) : 0;
+
+        return {
+          sku,
+          name,
+          recCents,
+          costCents,
+          floorCents,
+          platformFeePct,
+          paymentFeePct,
+          fixedFeeCents,
+          marginPct,
+          maxDiscountPct
+        };
+      }
+
+      function evaluateBundle(bundleInput) {
+        const items = bundleInput.skus
+          .map((s) => state.skus.find((k) => k.sku === s))
+          .filter(Boolean);
+        if (items.length < 2) return null;
+
+        const retailCents = items.reduce((a, b) => a + b.recCents, 0);
+        const costCents = items.reduce((a, b) => a + b.costCents, 0);
+        const combinedFloorCents = items.reduce((a, b) => a + b.floorCents, 0);
+        const discountPct = clampNum(bundleInput.discountPct, 0, 90, 20);
+        let bundleCents = Math.round(retailCents * (1 - discountPct / 100));
+        if (bundleInput.useCharm) {
+          bundleCents = applyCharmCents(bundleCents);
+        }
+        const savingsCents = Math.max(0, retailCents - bundleCents);
+        const actualSavingsPct = retailCents > 0 ? Number(((savingsCents / retailCents) * 100).toFixed(2)) : 0;
+
+        const avgPlatformPct = items.reduce((a, b) => a + b.platformFeePct, 0) / items.length;
+        const avgPaymentPct = items.reduce((a, b) => a + b.paymentFeePct, 0) / items.length;
+        const fixedFeeCents = Math.max.apply(null, items.map((i) => i.fixedFeeCents));
+        const totalFeeCents = Math.round(bundleCents * ((avgPlatformPct + avgPaymentPct) / 100)) + fixedFeeCents;
+        const netProfitCents = bundleCents - costCents - totalFeeCents;
+        const marginPct = bundleCents > 0 ? Number(((netProfitCents / bundleCents) * 100).toFixed(2)) : 0;
+
+        const reasons = [];
+        let verdict = "PASS";
+        if (bundleCents < combinedFloorCents) {
+          verdict = "BLOCKED";
+          reasons.push("Bundle price " + fmtMoney(bundleCents) + " is below combined discount floor " + fmtMoney(combinedFloorCents) + ".");
+        }
+        if (marginPct < state.minBundleMarginPct) {
+          verdict = "BLOCKED";
+          reasons.push("Net margin " + marginPct + "% is below " + state.minBundleMarginPct + "% floor.");
+        }
+        if (actualSavingsPct > state.maxBundleDiscountPct) {
+          verdict = "BLOCKED";
+          reasons.push("Discount " + actualSavingsPct + "% exceeds " + state.maxBundleDiscountPct + "% guardrail cap.");
+        }
+        if (verdict === "PASS" && marginPct < state.minBundleMarginPct + CONFIG.guardrails.warnMarginBufferPct) {
+          verdict = "WARN";
+          reasons.push("Margin is within " + CONFIG.guardrails.warnMarginBufferPct + "% of minimum floor.");
+        }
+        if (reasons.length === 0) {
+          reasons.push("Meets margin and Day 4 discount floor guardrails.");
+        }
+
+        return {
+          id: bundleInput.id || ("bundle-" + slugify(bundleInput.name) + "-" + Math.floor(Math.random() * 900 + 100)),
+          name: String(bundleInput.name || "Untitled Bundle").slice(0, 100),
+          skus: items.map((i) => i.sku),
+          productNames: items.map((i) => i.name),
+          discountPct,
+          useCharm: Boolean(bundleInput.useCharm),
+          retailCents,
+          bundleCents,
+          savingsCents,
+          savingsPct: actualSavingsPct,
+          costCents,
+          totalFeeCents,
+          netProfitCents,
+          marginPct,
+          combinedFloorCents,
+          verdict,
+          notes: reasons.join(" ")
+        };
+      }
+
+      function evaluateLadderStep(stepLabel, skuId, discPct) {
+        const item = state.skus.find((k) => k.sku === skuId) || state.skus[0];
+        if (!item) return null;
+        const pct = clampNum(discPct, 0, 85, 20);
+        const offerCents = applyCharmCents(Math.round(item.recCents * (1 - pct / 100)));
+        const actualPct = item.recCents > 0 ? Number((((item.recCents - offerCents) / item.recCents) * 100).toFixed(2)) : 0;
+        const feeCents = Math.round(offerCents * ((item.platformFeePct + item.paymentFeePct) / 100)) + item.fixedFeeCents;
+        const netProfitCents = offerCents - item.costCents - feeCents;
+        const marginPct = offerCents > 0 ? Number(((netProfitCents / offerCents) * 100).toFixed(2)) : 0;
+
+        let verdict = "PASS";
+        if (offerCents < item.floorCents || marginPct < state.minBundleMarginPct || actualPct > state.maxBundleDiscountPct) {
+          verdict = "BLOCKED";
+        } else if (marginPct < state.minBundleMarginPct + CONFIG.guardrails.warnMarginBufferPct) {
+          verdict = "WARN";
+        }
+
+        return {
+          step: stepLabel,
+          sku: item.sku,
+          productName: item.name,
+          retailCents: item.recCents,
+          offerCents,
+          discountPct: actualPct,
+          floorCents: item.floorCents,
+          netProfitCents,
+          marginPct,
+          verdict
+        };
+      }
+
+      function evaluateRule(ruleInput) {
+        const code = String(ruleInput.code || "PROMO10").trim().slice(0, 40) || "PROMO10";
+        const valuePct = clampNum(ruleInput.valuePct, 1, 90, 10);
+        const minCartValue = clampNum(ruleInput.minCartValue, 0, 10000, 0);
+        const stackable = Boolean(ruleInput.stackable);
+        const appliesTo = String(ruleInput.appliesTo || "Eligible single SKUs").slice(0, 100);
+
+        const reasons = [];
+        let verdict = "PASS";
+        if (valuePct > CONFIG.guardrails.maxPromoDiscountPct) {
+          verdict = "BLOCKED";
+          reasons.push("Promo discount " + valuePct + "% exceeds " + CONFIG.guardrails.maxPromoDiscountPct + "% promo cap.");
+        }
+        if (stackable && !CONFIG.guardrails.allowStackingByDefault) {
+          verdict = "BLOCKED";
+          reasons.push("Stackable discounts violate non-stackable guardrail policy.");
+        }
+        const lowestMaxDisc = state.skus.length > 0 ? Math.min.apply(null, state.skus.map((s) => s.maxDiscountPct)) : 50;
+        if (valuePct > lowestMaxDisc) {
+          verdict = "BLOCKED";
+          reasons.push("Exceeds lowest SKU max discount (" + lowestMaxDisc + "%).");
+        }
+        if (reasons.length === 0) {
+          reasons.push("Within " + CONFIG.guardrails.maxPromoDiscountPct + "% promo cap; non-stackable enforced.");
+        }
+
+        return {
+          code,
+          type: "percent",
+          valuePct,
+          minCartValue,
+          stackable,
+          appliesTo,
+          verdict,
+          reason: reasons.join(" ")
+        };
+      }
+
+      function getLaunchReadiness() {
+        if (state.gate.gateStatus === "HOLD_SCALING") {
+          return "HOLD_SCALING — DRAFTING ONLY (DO NOT LAUNCH PROMOTIONS)";
+        }
+        if (state.gate.gateStatus === "REVIEW_REQUIRED") {
+          return "REVIEW_REQUIRED — HUMAN SIGN-OFF BEFORE LAUNCH";
+        }
+        return "PROCEED — GUARDRAILS PASSED (READY FOR HUMAN APPROVAL)";
+      }
+
+      function renderGate() {
+        const banner = el("gateBanner");
+        banner.className = "gate-banner " + (
+          state.gate.gateStatus === "HOLD_SCALING" ? "gate-hold" :
+          state.gate.gateStatus === "REVIEW_REQUIRED" ? "gate-review" : "gate-proceed"
+        );
+        el("gateTitle").textContent = getLaunchReadiness();
+        el("gateMeta").textContent =
+          "Source: " + state.sourceLabel +
+          " | Health: " + state.gate.healthScore + "/100" +
+          " | Refund Rate: " + state.gate.refundRatePct + "%" +
+          " | Pending Approvals: " + state.gate.pendingApprovals +
+          " — " + state.gate.recommendedFocus;
+        el("inGateOverride").value = state.gate.gateStatus;
+      }
+
+      function renderKpis() {
+        const evalBundles = state.bundles.map(evaluateBundle).filter(Boolean);
+        const passingBundles = evalBundles.filter((b) => b.verdict !== "BLOCKED");
+        const blockedBundles = evalBundles.filter((b) => b.verdict === "BLOCKED");
+        const evalRules = state.rules.map(evaluateRule);
+        const blockedRules = evalRules.filter((r) => r.verdict === "BLOCKED");
+        const avgMargin = passingBundles.length > 0
+          ? (passingBundles.reduce((a, b) => a + b.marginPct, 0) / passingBundles.length).toFixed(1)
+          : "0.0";
+
+        el("kpiSkus").textContent = String(state.skus.length);
+        el("kpiBundles").textContent = String(passingBundles.length);
+        el("kpiMargin").textContent = avgMargin + "%";
+        el("kpiBlocked").textContent = String(blockedBundles.length + blockedRules.length);
+        el("kpiRules").textContent = String(evalRules.length);
+      }
+
+      function renderSkuTable() {
+        const tbody = el("skuTableBody");
+        clearNode(tbody);
+        state.skus.forEach((s, idx) => {
+          const tr = document.createElement("tr");
+          const tdName = document.createElement("td");
+          tdName.appendChild(makeEl("div", s.name, "sku-opt-name"));
+          tdName.appendChild(makeEl("div", s.sku, "sku-opt-meta"));
+          tr.appendChild(tdName);
+          tr.appendChild(makeEl("td", fmtMoney(s.recCents)));
+          tr.appendChild(makeEl("td", fmtMoney(s.costCents)));
+          tr.appendChild(makeEl("td", fmtMoney(s.floorCents)));
+          tr.appendChild(makeEl("td", s.maxDiscountPct + "%"));
+          tr.appendChild(makeEl("td", s.marginPct + "%"));
+          const tdAct = document.createElement("td");
+          const btn = makeEl("button", "Remove", "danger");
+          btn.type = "button";
+          btn.addEventListener("click", () => {
+            if (state.skus.length <= 2) {
+              el("upstreamStatus").textContent = "Keep at least 2 SKUs in the catalog for bundling.";
+              return;
+            }
+            state.skus.splice(idx, 1);
+            renderAll();
+          });
+          tdAct.appendChild(btn);
+          tr.appendChild(tdAct);
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderSkuPickerAndSelects() {
+        const picker = el("skuPicker");
+        clearNode(picker);
+        state.skus.forEach((s, idx) => {
+          const lbl = document.createElement("label");
+          lbl.className = "sku-opt";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.value = s.sku;
+          cb.checked = idx < 2;
+          const info = document.createElement("div");
+          info.appendChild(makeEl("div", s.name, "sku-opt-name"));
+          info.appendChild(makeEl("div", fmtMoney(s.recCents) + " · floor " + fmtMoney(s.floorCents), "sku-opt-meta"));
+          lbl.appendChild(cb);
+          lbl.appendChild(info);
+          picker.appendChild(lbl);
+        });
+
+        const selects = [
+          { id: "upBumpSku", defIdx: Math.min(1, state.skus.length - 1) },
+          { id: "upOtoSku", defIdx: Math.min(2, state.skus.length - 1) },
+          { id: "upDownSku", defIdx: 0 }
+        ];
+        selects.forEach((cfg) => {
+          const sel = el(cfg.id);
+          const prev = sel.value;
+          clearNode(sel);
+          state.skus.forEach((s) => {
+            const opt = document.createElement("option");
+            opt.value = s.sku;
+            opt.textContent = s.name + " (" + fmtMoney(s.recCents) + ")";
+            sel.appendChild(opt);
+          });
+          if (prev && state.skus.some((s) => s.sku === prev)) {
+            sel.value = prev;
+          } else if (state.skus[cfg.defIdx]) {
+            sel.value = state.skus[cfg.defIdx].sku;
+          }
+        });
+      }
+
+      function renderBundles() {
+        const list = el("bundleList");
+        clearNode(list);
+        const evaluated = state.bundles.map(evaluateBundle).filter(Boolean);
+        if (evaluated.length === 0) {
+          list.appendChild(makeEl("div", "No bundles yet. Select 2+ SKUs above and click Add / Evaluate Bundle.", "item-meta"));
+          return;
+        }
+        evaluated.forEach((b, idx) => {
+          const card = makeEl("div", null, "item");
+          const top = makeEl("div", null, "item-top");
+          const left = makeEl("div", b.name, "item-title");
+          const right = makeEl("div", null, "btn-row");
+          right.style.marginTop = "0";
+          right.appendChild(makePill(b.verdict));
+          const rmBtn = makeEl("button", "Remove", "danger");
+          rmBtn.type = "button";
+          rmBtn.addEventListener("click", () => {
+            state.bundles.splice(idx, 1);
+            renderAll();
+          });
+          right.appendChild(rmBtn);
+          top.appendChild(left);
+          top.appendChild(right);
+          card.appendChild(top);
+
+          card.appendChild(makeEl("div", "Includes: " + b.productNames.join(" + "), "item-meta"));
+          card.appendChild(makeEl(
+            "div",
+            "Retail " + fmtMoney(b.retailCents) + " → Bundle " + fmtMoney(b.bundleCents) +
+            " (Save " + fmtMoney(b.savingsCents) + " / " + b.savingsPct + "%) | Net Profit " +
+            fmtMoney(b.netProfitCents) + " (" + b.marginPct + "% margin) | Floor " + fmtMoney(b.combinedFloorCents),
+            "item-meta"
+          ));
+          card.appendChild(makeEl("div", "Guardrail note: " + b.notes, "item-meta"));
+          list.appendChild(card);
+        });
+      }
+
+      function renderLadder() {
+        const tbody = el("ladderTableBody");
+        clearNode(tbody);
+        const steps = [
+          evaluateLadderStep("Order Bump (Checkout)", el("upBumpSku").value, el("upBumpDisc").value),
+          evaluateLadderStep("Post-Purchase Upsell (OTO 1)", el("upOtoSku").value, el("upOtoDisc").value),
+          evaluateLadderStep("Downsell (If OTO 1 Declined)", el("upDownSku").value, el("upDownDisc").value)
+        ].filter(Boolean);
+        state.ladder = steps;
+
+        steps.forEach((st) => {
+          const tr = document.createElement("tr");
+          tr.appendChild(makeEl("td", st.step));
+          tr.appendChild(makeEl("td", st.productName));
+          tr.appendChild(makeEl("td", fmtMoney(st.retailCents)));
+          tr.appendChild(makeEl("td", fmtMoney(st.offerCents) + " (-" + st.discountPct + "%)"));
+          tr.appendChild(makeEl("td", fmtMoney(st.floorCents)));
+          tr.appendChild(makeEl("td", fmtMoney(st.netProfitCents)));
+          tr.appendChild(makeEl("td", st.marginPct + "%"));
+          const tdV = document.createElement("td");
+          tdV.appendChild(makePill(st.verdict));
+          tr.appendChild(tdV);
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderRules() {
+        const list = el("ruleList");
+        clearNode(list);
+        const evalRules = state.rules.map(evaluateRule);
+        if (evalRules.length === 0) {
+          list.appendChild(makeEl("div", "No promo rules yet.", "item-meta"));
+          return;
+        }
+        evalRules.forEach((r, idx) => {
+          const card = makeEl("div", null, "item");
+          const top = makeEl("div", null, "item-top");
+          top.appendChild(makeEl("div", r.code + " — " + r.valuePct + "% off (min cart $" + r.minCartValue + ")", "item-title"));
+          const right = makeEl("div", null, "btn-row");
+          right.style.marginTop = "0";
+          right.appendChild(makePill(r.verdict));
+          const rmBtn = makeEl("button", "Remove", "danger");
+          rmBtn.type = "button";
+          rmBtn.addEventListener("click", () => {
+            state.rules.splice(idx, 1);
+            renderAll();
+          });
+          right.appendChild(rmBtn);
+          top.appendChild(right);
+          card.appendChild(top);
+          card.appendChild(makeEl("div", "Applies to: " + r.appliesTo + " | Stackable: " + (r.stackable ? "YES" : "NO"), "item-meta"));
+          card.appendChild(makeEl("div", "Guardrail note: " + r.reason, "item-meta"));
+          list.appendChild(card);
+        });
+      }
+
+      function buildExportPayload() {
+        const bundles = state.bundles.map(evaluateBundle).filter(Boolean).map((b) => ({
+          id: b.id,
+          name: b.name,
+          skus: b.skus,
+          productNames: b.productNames,
+          retailTotal: fromCents(b.retailCents),
+          discountPct: b.discountPct,
+          bundlePrice: fromCents(b.bundleCents),
+          savingsAmount: fromCents(b.savingsCents),
+          savingsPct: b.savingsPct,
+          combinedCost: fromCents(b.costCents),
+          totalFees: fromCents(b.totalFeeCents),
+          netProfit: fromCents(b.netProfitCents),
+          marginPct: b.marginPct,
+          combinedFloor: fromCents(b.combinedFloorCents),
+          verdict: b.verdict,
+          notes: b.notes
+        }));
+
+        const upsellLadder = state.ladder.map((st) => ({
+          step: st.step,
+          sku: st.sku,
+          productName: st.productName,
+          retailPrice: fromCents(st.retailCents),
+          offerPrice: fromCents(st.offerCents),
+          discountPct: st.discountPct,
+          discountFloor: fromCents(st.floorCents),
+          netProfit: fromCents(st.netProfitCents),
+          marginPct: st.marginPct,
+          verdict: st.verdict
+        }));
+
+        const discountRules = state.rules.map(evaluateRule);
+        const passingBundles = bundles.filter((b) => b.verdict !== "BLOCKED");
+        const hero = passingBundles.slice().sort((a, b) => b.netProfit - a.netProfit)[0] || null;
+        const passingRules = discountRules.filter((r) => r.verdict !== "BLOCKED");
+
+        return {
+          module: CONFIG.moduleName,
+          generatedAt: new Date().toISOString(),
+          sponsor: CONFIG.sponsor,
+          draftStatus: CONFIG.draftStatus,
+          campaignLabel: state.campaignLabel,
+          upstreamGate: {
+            source: state.sourceLabel,
+            gateStatus: state.gate.gateStatus,
+            scalingAllowed: state.gate.gateStatus === "PROCEED",
+            healthScore: state.gate.healthScore,
+            refundRatePct: state.gate.refundRatePct,
+            pendingApprovals: state.gate.pendingApprovals,
+            launchReadiness: getLaunchReadiness()
+          },
+          guardrailSummary: {
+            minBundleMarginPct: state.minBundleMarginPct,
+            maxBundleDiscountPct: state.maxBundleDiscountPct,
+            maxPromoDiscountPct: CONFIG.guardrails.maxPromoDiscountPct,
+            stackingAllowed: CONFIG.guardrails.allowStackingByDefault,
+            passingBundles: passingBundles.length,
+            blockedBundles: bundles.length - passingBundles.length,
+            passingRules: passingRules.length,
+            blockedRules: discountRules.length - passingRules.length
+          },
+          bundles,
+          upsellLadder,
+          discountRules,
+          forAdCampaign: {
+            gateStatus: state.gate.gateStatus,
+            scalingAllowed: state.gate.gateStatus === "PROCEED",
+            heroBundleName: hero ? hero.name : "None (create a passing bundle)",
+            heroBundlePrice: hero ? hero.bundlePrice : 0,
+            heroSavingsPct: hero ? hero.savingsPct : 0,
+            approvedOfferCount: passingBundles.length,
+            approvedPromoCodes: passingRules.map((r) => r.code),
+            recommendedFocus: state.gate.gateStatus === "PROCEED"
+              ? "Draft ad copy variants and strict budget caps in Day 12 Ad Campaign Agent."
+              : "Resolve Day 10 " + state.gate.gateStatus + " alerts before activating paid ads in Day 12; draft ad copy in dry-run mode only."
+          }
+        };
+      }
+
+      function buildCsv(payload) {
+        const rows = [
+          ["Section", "Name / Code", "Products / Scope", "Retail ($)", "Offer ($)", "Discount (%)", "Net Profit ($)", "Margin (%)", "Verdict", "Notes"]
+        ];
+        payload.bundles.forEach((b) => {
+          rows.push(["Bundle", b.name, b.productNames.join(" + "), b.retailTotal, b.bundlePrice, b.savingsPct, b.netProfit, b.marginPct, b.verdict, b.notes]);
+        });
+        payload.upsellLadder.forEach((u) => {
+          rows.push(["Upsell", u.step, u.productName, u.retailPrice, u.offerPrice, u.discountPct, u.netProfit, u.marginPct, u.verdict, "Floor $" + u.discountFloor]);
+        });
+        payload.discountRules.forEach((r) => {
+          rows.push(["Promo Rule", r.code, r.appliesTo, r.minCartValue, "", r.valuePct, "", "", r.verdict, r.reason]);
+        });
+        return rows.map((row) => row.map(csvSafe).join(",")).join("\n") + "\n";
+      }
+
+      function buildMarkdown(payload) {
+        const lines = [
+          "# Offer & Bundle Brief — " + payload.campaignLabel,
+          "**Sponsored by " + payload.sponsor + "** · " + payload.module,
+          "**Status:** " + payload.draftStatus,
+          "**Phase 2 Gate:** " + payload.upstreamGate.launchReadiness,
+          "",
+          "## Bundles (" + payload.bundles.length + ")"
+        ];
+        payload.bundles.forEach((b) => {
+          lines.push("- **" + b.name + "** [" + b.verdict + "]: $" + b.bundlePrice + " (was $" + b.retailTotal + ", save " + b.savingsPct + "%) · Net Profit $" + b.netProfit + " (" + b.marginPct + "% margin) — " + b.notes);
+        });
+        lines.push("", "## Upsell Ladder");
+        payload.upsellLadder.forEach((u) => {
+          lines.push("- **" + u.step + "** [" + u.verdict + "]: " + u.productName + " at $" + u.offerPrice + " (was $" + u.retailPrice + ") · Margin " + u.marginPct + "%");
+        });
+        lines.push("", "## Promo / Discount Rules");
+        payload.discountRules.forEach((r) => {
+          lines.push("- **" + r.code + "** [" + r.verdict + "]: " + r.valuePct + "% off (min cart $" + r.minCartValue + ", stackable: " + (r.stackable ? "yes" : "no") + ") — " + r.reason);
+        });
+        lines.push("", "## Day 12 Handoff (forAdCampaign)", "- Hero Bundle: " + payload.forAdCampaign.heroBundleName + " ($" + payload.forAdCampaign.heroBundlePrice + ")", "- Recommended Focus: " + payload.forAdCampaign.recommendedFocus);
+        return lines.join("\n") + "\n";
+      }
+
+      function downloadText(filename, text, mime) {
+        const blob = new Blob([text], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function loadSnapshots() {
+        try {
+          const raw = localStorage.getItem(CONFIG.storageKey);
+          if (!raw) return [];
+          const arr = JSON.parse(raw);
+          return Array.isArray(arr) ? arr.slice(0, CONFIG.maxSnapshots) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveSnapshots(arr) {
+        try {
+          localStorage.setItem(CONFIG.storageKey, JSON.stringify(arr.slice(0, CONFIG.maxSnapshots)));
+        } catch (e) {
+          el("exportStatus").textContent = "Could not write to localStorage.";
+        }
+      }
+
+      function renderSnapshots() {
+        const list = el("snapList");
+        clearNode(list);
+        const snaps = loadSnapshots();
+        if (snaps.length === 0) {
+          list.appendChild(makeEl("div", "No saved drafts yet.", "item-meta"));
+          return;
+        }
+        snaps.forEach((sn, idx) => {
+          const card = makeEl("div", null, "item");
+          const top = makeEl("div", null, "item-top");
+          top.appendChild(makeEl("div", sn.campaignLabel + " (" + sn.upstreamGate.gateStatus + ")", "item-title"));
+          const btn = makeEl("button", "Delete", "danger");
+          btn.type = "button";
+          btn.addEventListener("click", () => {
+            const next = loadSnapshots();
+            next.splice(idx, 1);
+            saveSnapshots(next);
+            renderSnapshots();
+          });
+          top.appendChild(btn);
+          card.appendChild(top);
+          card.appendChild(makeEl("div", "Saved " + sn.generatedAt + " | Passing bundles: " + sn.guardrailSummary.passingBundles + " | Rules: " + sn.discountRules.length, "item-meta"));
+          list.appendChild(card);
+        });
+      }
+
+      function renderAll() {
+        state.campaignLabel = String(el("inCampaignLabel").value || "Untitled Offer Pack").slice(0, 120);
+        state.minBundleMarginPct = clampNum(el("inMinMargin").value, 5, 90, CONFIG.guardrails.minBundleMarginPct);
+        state.maxBundleDiscountPct = clampNum(el("inMaxBundleDisc").value, 5, 80, CONFIG.guardrails.maxBundleDiscountPct);
+        renderGate();
+        renderSkuTable();
+        renderSkuPickerAndSelects();
+        renderBundles();
+        renderLadder();
+        renderRules();
+        renderKpis();
+        renderSnapshots();
+      }
+
+      function loadSampleData() {
+        state.sourceLabel = "Sample Day 10 Scheduler + Day 4 Pricing";
+        state.gate = Object.assign({}, CONFIG.sampleScheduler.forPhase2);
+        state.skus = CONFIG.samplePricing.map(normalizePricingItem);
+        state.bundles = [
+          {
+            id: "bundle-starter-pack",
+            name: "AI Business Starter Bundle",
+            skus: [state.skus[0].sku, state.skus[1].sku],
+            discountPct: 18,
+            useCharm: true
+          },
+          {
+            id: "bundle-complete-suite",
+            name: "Complete AI Commerce Suite",
+            skus: [state.skus[0].sku, state.skus[1].sku, state.skus[2].sku],
+            discountPct: 24,
+            useCharm: true
+          }
+        ];
+        state.rules = [
+          { code: "WELCOME10", valuePct: 10, minCartValue: 15, stackable: false, appliesTo: "All eligible single SKUs" },
+          { code: "BUNDLE15", valuePct: 15, minCartValue: 35, stackable: false, appliesTo: "2+ item cart (non-stackable)" },
+          { code: "VIP20", valuePct: 20, minCartValue: 50, stackable: false, appliesTo: "Repeat customers (human approval required)" }
+        ];
+        el("inCampaignLabel").value = "Phase 2 Launch Offers — Q1";
+        el("inMinMargin").value = String(CONFIG.guardrails.minBundleMarginPct);
+        el("inMaxBundleDisc").value = String(CONFIG.guardrails.maxBundleDiscountPct);
+        el("inSchedJson").value = JSON.stringify(CONFIG.sampleScheduler, null, 2);
+        el("inPricingJson").value = JSON.stringify(CONFIG.samplePricing, null, 2);
+        renderAll();
+        el("upstreamStatus").textContent = "Loaded Day 10 Scheduler + Day 4 Pricing sample data.";
+      }
+
+      function resetCleanProceed() {
+        state.sourceLabel = "Manual Clean Plan (PROCEED)";
+        state.gate = {
+          gateStatus: "PROCEED",
+          scalingAllowed: true,
+          healthScore: 88,
+          refundRatePct: 2.5,
+          pendingApprovals: 0,
+          recommendedFocus: "All upstream Phase 1 checks passed. Ready for human-approved Phase 2 launch."
+        };
+        el("inGateOverride").value = "PROCEED";
+        renderAll();
+        el("upstreamStatus").textContent = "Reset gate to PROCEED (manual clean baseline).";
+      }
+
+      function parseUpstreamInputs() {
+        const schedRaw = el("inSchedJson").value.trim();
+        const pricingRaw = el("inPricingJson").value.trim();
+
+        if (schedRaw.length > CONFIG.maxJsonBytes || pricingRaw.length > CONFIG.maxJsonBytes) {
+          el("upstreamStatus").textContent = "Input rejected: exceeds 500 KB safety cap.";
+          return;
+        }
+
+        if (schedRaw) {
+          try {
+            const parsed = JSON.parse(schedRaw);
+            const p2 = parsed.forPhase2 || parsed.gateDecision || parsed;
+            const status = String(p2.gateStatus || p2.status || "REVIEW_REQUIRED");
+            const validStatus = (status === "HOLD_SCALING" || status === "REVIEW_REQUIRED" || status === "PROCEED") ? status : "REVIEW_REQUIRED";
+            state.gate = {
+              gateStatus: validStatus,
+              scalingAllowed: validStatus === "PROCEED",
+              healthScore: clampNum(p2.healthScore, 0, 100, 70),
+              refundRatePct: clampNum(p2.refundRatePct, 0, 100, 0),
+              pendingApprovals: clampNum(p2.pendingApprovals, 0, 999, 0),
+              recommendedFocus: String(p2.recommendedFocus || "Review offers before launch.").slice(0, 200)
+            };
+            state.sourceLabel = "Custom Day 10 Scheduler JSON";
+          } catch (e) {
+            el("upstreamStatus").textContent = "Scheduler JSON parse error: " + e.message;
+            return;
+          }
+        } else {
+          state.gate.gateStatus = el("inGateOverride").value;
+          state.gate.scalingAllowed = state.gate.gateStatus === "PROCEED";
+        }
+
+        if (pricingRaw) {
+          try {
+            const parsedP = JSON.parse(pricingRaw);
+            const arr = Array.isArray(parsedP) ? parsedP : (Array.isArray(parsedP.items) ? parsedP.items : [parsedP]);
+            const normalized = arr.slice(0, CONFIG.maxSkus).map(normalizePricingItem);
+            if (normalized.length >= 2) {
+              state.skus = normalized;
+            }
+          } catch (e) {
+            el("upstreamStatus").textContent = "Pricing JSON parse error: " + e.message;
+            return;
+          }
+        }
+
+        renderAll();
+        el("upstreamStatus").textContent = "Applied upstream inputs and recalculated all guardrails.";
+      }
+
+      function wireFileUpload(inputId, targetTextareaId) {
+        el(inputId).addEventListener("change", (ev) => {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          if (file.size > CONFIG.maxJsonBytes) {
+            el("upstreamStatus").textContent = "File rejected: exceeds 500 KB safety cap.";
+            ev.target.value = "";
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            el(targetTextareaId).value = String(reader.result || "");
+            parseUpstreamInputs();
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      el("btnApplyUpstream").addEventListener("click", parseUpstreamInputs);
+      el("btnLoadSample").addEventListener("click", loadSampleData);
+      el("btnResetClean").addEventListener("click", resetCleanProceed);
+      el("inGateOverride").addEventListener("change", () => {
+        state.gate.gateStatus = el("inGateOverride").value;
+        state.gate.scalingAllowed = state.gate.gateStatus === "PROCEED";
+        renderGate();
+      });
+
+      el("btnAddSku").addEventListener("click", () => {
+        if (state.skus.length >= CONFIG.maxSkus) {
+          el("upstreamStatus").textContent = "Max SKU cap (" + CONFIG.maxSkus + ") reached.";
+          return;
+        }
+        const name = String(el("newSkuName").value || "").trim();
+        if (!name) {
+          el("upstreamStatus").textContent = "Enter a product name first.";
+          return;
+        }
+        state.skus.push(normalizePricingItem({
+          name,
+          price: el("newSkuPrice").value,
+          unitCost: el("newSkuCost").value,
+          discountFloor: el("newSkuFloor").value
+        }, state.skus.length));
+        el("newSkuName").value = "";
+        renderAll();
+      });
+
+      el("btnAddBundle").addEventListener("click", () => {
+        if (state.bundles.length >= CONFIG.maxBundles) {
+          el("upstreamStatus").textContent = "Max bundles cap (" + CONFIG.maxBundles + ") reached.";
+          return;
+        }
+        const selected = Array.from(el("skuPicker").querySelectorAll("input[type='checkbox']:checked")).map((c) => c.value);
+        if (selected.length < 2) {
+          el("upstreamStatus").textContent = "Select at least 2 SKUs to create a bundle.";
+          return;
+        }
+        const name = String(el("bundleName").value || "").trim() || ("Custom Bundle #" + (state.bundles.length + 1));
+        state.bundles.push({
+          name,
+          skus: selected,
+          discountPct: clampNum(el("bundleDiscountPct").value, 0, 90, 20),
+          useCharm: el("bundleCharm").value === "charm"
+        });
+        el("bundleName").value = "";
+        renderAll();
+      });
+
+      el("btnPresetStarter").addEventListener("click", () => {
+        if (state.skus.length < 2) return;
+        state.bundles.push({
+          name: "Starter 2-Pack Value Bundle",
+          skus: [state.skus[0].sku, state.skus[1].sku],
+          discountPct: 18,
+          useCharm: true
+        });
+        renderAll();
+      });
+
+      el("btnPresetSuite").addEventListener("click", () => {
+        if (state.skus.length < 2) return;
+        state.bundles.push({
+          name: "Complete Creator Suite",
+          skus: state.skus.slice(0, Math.min(4, state.skus.length)).map((s) => s.sku),
+          discountPct: 24,
+          useCharm: true
+        });
+        renderAll();
+      });
+
+      el("btnEvalLadder").addEventListener("click", () => {
+        renderLadder();
+        renderKpis();
+      });
+
+      el("btnAddRule").addEventListener("click", () => {
+        if (state.rules.length >= CONFIG.maxRules) return;
+        const code = String(el("ruleCode").value || "").trim();
+        if (!code) return;
+        state.rules.push({
+          code,
+          valuePct: clampNum(el("rulePct").value, 1, 90, 15),
+          minCartValue: clampNum(el("ruleMinCart").value, 0, 10000, 0),
+          stackable: el("ruleStackable").checked,
+          appliesTo: String(el("ruleApplies").value || "Eligible single SKUs").trim()
+        });
+        el("ruleCode").value = "";
+        renderAll();
+      });
+
+      el("btnExportJson").addEventListener("click", () => {
+        const payload = buildExportPayload();
+        downloadText("offer-bundle-output.json", JSON.stringify(payload, null, 2) + "\n", "application/json");
+        el("exportStatus").textContent = "Downloaded offer-bundle-output.json (ready for Day 12 Ad Campaign Agent).";
+      });
+
+      el("btnExportCsv").addEventListener("click", () => {
+        const payload = buildExportPayload();
+        downloadText("offer-bundles.csv", buildCsv(payload), "text/csv;charset=utf-8");
+        el("exportStatus").textContent = "Downloaded formula-neutralized offer-bundles.csv.";
+      });
+
+      el("btnExportMd").addEventListener("click", () => {
+        const payload = buildExportPayload();
+        downloadText("offer-brief.md", buildMarkdown(payload), "text/markdown;charset=utf-8");
+        el("exportStatus").textContent = "Downloaded offer-brief.md.";
+      });
+
+      el("btnCopyJson").addEventListener("click", () => {
+        const text = JSON.stringify(buildExportPayload(), null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            el("exportStatus").textContent = "Copied offer-bundle-output.json to clipboard.";
+          }).catch(() => {
+            el("exportStatus").textContent = "Clipboard unavailable in this browser context; use Download JSON.";
+          });
+        } else {
+          el("exportStatus").textContent = "Clipboard unavailable; use Download JSON.";
+        }
+      });
+
+      el("btnSaveSnap").addEventListener("click", () => {
+        const payload = buildExportPayload();
+        const snaps = loadSnapshots();
+        snaps.unshift(payload);
+        saveSnapshots(snaps);
+        renderSnapshots();
+        el("exportStatus").textContent = "Saved draft snapshot locally (" + Math.min(snaps.length, CONFIG.maxSnapshots) + "/" + CONFIG.maxSnapshots + ").";
+      });
+
+      el("btnClearSnaps").addEventListener("click", () => {
+        saveSnapshots([]);
+        renderSnapshots();
+        el("exportStatus").textContent = "Cleared saved local drafts.";
+      });
+
+      wireFileUpload("fileSched", "inSchedJson");
+      wireFileUpload("filePricing", "inPricingJson");
+      loadSampleData();
+    })();
+  </script>
+</body>
+</html>
